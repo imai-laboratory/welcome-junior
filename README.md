@@ -5,7 +5,7 @@ Webpage for recruiting rebels
 ## Technical Details
 
 - Vue.js 3 (Composition API)
-- Vite
+- Vite+ (Vite, Oxlint, Oxfmt)
 - Tailwind CSS v4
 - TypeScript
 - pnpm
@@ -30,17 +30,17 @@ brew install mise
 # Node.js と pnpm をインストール
 mise install
 
-# 依存パッケージをインストール
-pnpm install
+# Vite+ CLI をインストール（未導入の場合）
+curl -fsSL https://vite.plus | bash
 
-# 初回のみ実行してください
-pnpm prepare
+# 依存パッケージをインストール
+vp install
 ```
 
 ## Development (local server)
 
 ```
-$ pnpm dev
+$ vp dev
 ```
 
 以下のURLにアクセス\
@@ -49,7 +49,15 @@ http://127.0.0.1:3000/
 ## Build
 
 ```
-$ pnpm build
+$ vp build
+```
+
+## Checks
+
+Vite+で型チェック、Lint、フォーマット確認をまとめて実行できます。
+
+```bash
+vp check
 ```
 
 ## caution
