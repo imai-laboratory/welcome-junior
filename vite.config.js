@@ -11,8 +11,6 @@ export default defineConfig(({ mode }) => {
 
 	return {
 		lint: {
-			jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
-			rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
 			options: { typeAware: true, typeCheck: true },
 		},
 		fmt: {
@@ -21,17 +19,6 @@ export default defineConfig(({ mode }) => {
 			useTabs: true,
 			printWidth: 80,
 			sortPackageJson: false,
-			ignorePatterns: [
-				'node_modules/',
-				'package-lock.json',
-				'.vscode/',
-				'.idea/',
-				'.DS_Store',
-				'Thumbs.db',
-				'tmp/',
-				'temp/',
-				'dist/',
-			],
 		},
 		base: env.VITE_BASE_PATH,
 		plugins: lazyPlugins(() => [

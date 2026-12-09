@@ -27,10 +27,6 @@ jobs:
           version: '1.10.0'
           node-version: '26.12.1'
           cache: true
-          run-install: false
-
-      - name: Install deps
-        run: pnpm install --frozen-lockfile
 
       - name: Build
         run: pnpm build

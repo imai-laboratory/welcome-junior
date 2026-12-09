@@ -12,8 +12,8 @@ permissions:
   contents: read
 
 jobs:
-  format:
-    name: Vite+ checks
+  checks:
+    name: Type, format, and build checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -25,31 +25,8 @@ jobs:
           version: '1.10.0'
           node-version: '26.12.1'
           cache: true
-          run-install: false
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
       - name: Check formatting, lint, and types
         run: pnpm exec vp check
-
-  build:
-    name: Vite build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.21.2
-        with:
-          version: '1.10.0'
-          node-version: '26.12.1'
-          cache: true
-          run-install: false
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
 
       - name: Build
         run: pnpm build
