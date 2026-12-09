@@ -20,7 +20,7 @@
 2. 複数のセクションで使う表示部品は適切な`src/components/`配下に置く。
 3. アセットのURLは`useResolveAssetPath`を使い、GitHub Pagesのbase pathに対応させる。
 4. 移行方針がない限り、既存の公開URLとメディアURLを維持する。
-5. `vite.config.js`は通常のbuild時publicコピーを止め、`public/favicon.ico`と`public/images/**/*`だけを明示的に出力する。`public/past_images/`は保管用で、build成果物には含めない。
+5. `vite.config.js`は通常のbuild時publicコピーを止め、`public/favicon.ico`、`public/images/**/*`、旧`/images/demos_2024/...` URL維持に必要な`public/past_images/demos_2024/**/*`だけを出力する。その他の`public/past_images/`は保管用でbuild成果物には含めない。
 
 ### スタイル
 
