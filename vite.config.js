@@ -21,11 +21,22 @@ export default defineConfig(({ mode }) => {
 			sortPackageJson: false,
 		},
 		base: env.VITE_BASE_PATH,
+		build: { copyPublicDir: false },
 		plugins: lazyPlugins(() => [
 			vue(),
 			tailwindcss(),
 			viteStaticCopy({
 				targets: [
+					{
+						src: 'public/favicon.ico',
+						dest: '.',
+						rename: { stripBase: 1 },
+					},
+					{
+						src: 'public/images/**/*',
+						dest: './images',
+						rename: { stripBase: 2 },
+					},
 					{
 						src: 'public/past_images/**/*',
 						dest: './images',
