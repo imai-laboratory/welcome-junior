@@ -5,7 +5,7 @@ Webpage for recruiting rebels
 ## Technical Details
 
 - Vue.js 3 (Composition API)
-- Vite
+- Vite+ (Vite, Oxlint, Oxfmt)
 - Tailwind CSS v4
 - TypeScript
 - pnpm
@@ -50,6 +50,14 @@ http://127.0.0.1:3000/
 
 ```
 $ pnpm build
+```
+
+## Checks
+
+Vite+で型チェック、Lint、フォーマット確認をまとめて実行できます。
+
+```bash
+pnpm exec vp check
 ```
 
 ## caution
