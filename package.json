@@ -2,6 +2,7 @@
 	"name": "welcome-junior",
 	"private": true,
 	"version": "2.0.0",
+	"packageManager": "pnpm@12.28.0",
 	"description": "Webpage for recruiting rebels",
 	"type": "module",
 	"repository": {
