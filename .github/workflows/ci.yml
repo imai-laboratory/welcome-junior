@@ -6,56 +6,27 @@ on:
       - '**' # すべてのブランチへのプッシュで起動
   pull_request:
     branches:
-      - main # mainへのPRが作られたときも起動
+      - master # masterへのPRで起動
 
 permissions:
   contents: read
 
 jobs:
-  format:
-    name: Prettier format check
+  checks:
+    name: Type, format, and build checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.21.2
         with:
-          version: 12.28.0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
+          version: '1.10.0'
           node-version: '26.12.1'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Prettier check
-        run: pnpm format:check
-
-  build:
-    name: Vite build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 12.28.0
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '26.12.1'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          cache: true
+      - name: Check formatting, lint, and types
+        run: pnpm exec vp check
 
       - name: Build
         run: pnpm build

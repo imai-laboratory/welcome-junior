@@ -20,10 +20,10 @@
 	},
 	"scripts": {
 		"prepare": "lefthook install",
-		"dev": "vite",
-		"build": "vite build",
-		"format": "prettier --write \"**/*.{js,ts,vue,css,html,json,md,yml}\"",
-		"format:check": "prettier --check \"**/*.{js,ts,vue,css,html,json,md,yml}\""
+		"dev": "vp dev",
+		"build": "vp build",
+		"format": "vp fmt",
+		"format:check": "vp fmt --check"
 	},
 	"dependencies": {
 		"vue": "3.5.45"
@@ -35,9 +35,9 @@
 		"@vitejs/plugin-vue": "^6.0.11",
 		"esbuild": "^0.28.2",
 		"lefthook": "^2.2.2",
-		"prettier": "^3.10.1",
 		"tailwindcss": "^4.3.5",
-		"vite": "^8.3.8",
-		"vite-plugin-static-copy": "^4.1.1"
+		"vite": "catalog:",
+		"vite-plugin-static-copy": "^4.1.1",
+		"vite-plus": "catalog:"
 	}
 }
