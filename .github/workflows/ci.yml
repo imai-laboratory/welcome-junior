@@ -6,7 +6,7 @@ on:
       - '**' # すべてのブランチへのプッシュで起動
   pull_request:
     branches:
-      - main # mainへのPRが作られたときも起動
+      - master # masterへのPRで起動
 
 permissions:
   contents: read
