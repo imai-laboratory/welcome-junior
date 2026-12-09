@@ -37,11 +37,6 @@ export default defineConfig(({ mode }) => {
 						dest: './images',
 						rename: { stripBase: 2 },
 					},
-					{
-						src: 'public/past_images/**/*',
-						dest: './images',
-						rename: { stripBase: 2 },
-					},
 				],
 			}),
 		]),
