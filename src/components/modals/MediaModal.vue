@@ -5,7 +5,7 @@ defineProps<{
 	alt?: string;
 }>();
 
-const modal = defineModel<boolean>();
+const modal = defineModel<boolean>({ required: true });
 </script>
 
 <template>
