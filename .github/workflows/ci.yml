@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - '**' # すべてのブランチへのプッシュで起動
+      - master # masterへのpush後もチェックする
   pull_request:
     branches:
       - master # masterへのPRで起動
