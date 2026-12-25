@@ -8,6 +8,8 @@ const {
 	caption,
 	thumb,
 	video,
+	loading,
+	decoding,
 	imgOnly = false,
 	/** md以上で左右反転したい場合に true */
 	reverse = false,
@@ -16,6 +18,8 @@ const {
 	caption: string;
 	thumb: string;
 	video?: string;
+	loading?: 'eager' | 'lazy';
+	decoding?: 'async' | 'sync' | 'auto';
 	imgOnly?: boolean;
 	reverse?: boolean;
 }>();
@@ -57,6 +61,8 @@ const openModal = () => {
 						<img
 							:src="resolvedThumb"
 							:alt="title"
+							:loading="loading"
+							:decoding="decoding"
 							class="w-full h-full bg-black/5"
 							:class="
 								isVideo ? 'object-cover md:object-contain' : 'object-contain'

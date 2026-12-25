@@ -26,7 +26,10 @@ jobs:
           node-version: '26.15.1'
           cache: true
       - name: Check formatting, lint, and types
-        run: pnpm exec vp check
+        run: vp check
+
+      - name: Check Vue and TypeScript types
+        run: vp run typecheck
 
       - name: Build
-        run: pnpm build
+        run: vp build
