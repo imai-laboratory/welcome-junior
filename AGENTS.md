@@ -40,14 +40,15 @@ Pull Requestの前に次を実行する:
 
 ```sh
 vp check
+vp run typecheck
 vp build
 ```
 
-`vp check`は型チェック、Lint、フォーマット確認を行う。Lefthookはコミット時に変更ファイルをフォーマットする。
+`vp check`はLint、フォーマット確認、通常の型チェックを行う。`vp run typecheck`はTypeScript content mapperを使ってVue SFC内の型を確認する。Lefthookはコミット時に変更ファイルをフォーマットする。
 
 ## デプロイ確認
 
-- Pull RequestではCIが`vp check`と本番ビルドを実行する。
+- Pull RequestではCIが`vp check`、`vp run typecheck`、本番ビルドを実行する。
 - GitHub Pagesは`.github/workflows/deploy.yml`からデプロイする。`master`へのpushで本番環境が更新される。
 - Pagesの公開元はGitHub Actionsにする。
 - デプロイ設定を変える場合は、既存のbase pathと`/images/...`のメディアURLが維持されることを確認する。

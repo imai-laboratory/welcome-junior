@@ -58,7 +58,10 @@ Vite+で型チェック、Lint、フォーマット確認をまとめて実行�
 
 ```bash
 vp check
+vp run typecheck
 ```
+
+`vp run typecheck`はTypeScriptのcontent mapperを使い、Vue SFC内の型も確認します。
 
 ## caution
 
